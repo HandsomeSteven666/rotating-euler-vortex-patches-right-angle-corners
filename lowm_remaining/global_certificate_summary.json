@@ -1,0 +1,152 @@
+{
+  "scope": "Whole-family existence proof with explicit computer-assisted low-mode cases",
+  "target": "For every integer m>=2, a bounded simply connected star-shaped unit-vorticity uniformly rotating Euler patch with exactly m right-angle corners, C1 arcs away from corners, exact rotational group C_m, and 0<Omega<1/2",
+  "all_internal_cases": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "internal_case_evidence": [
+    {
+      "m": 2,
+      "method": "Continuous Newton theorem with strict interval certificates",
+      "case_certificate": "lowm_remaining/case_m2_newton_closure.json",
+      "case_sha256": "01805d7f9806cdf009dfd0fcd4d240ab1731a93cad2d6c4902361518ca240efd",
+      "independent_audit_passed": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 3,
+      "method": "Continuous Newton theorem with strict interval certificates",
+      "case_certificate": "lowm_remaining/case_m3_newton_closure.json",
+      "case_sha256": "3a709b165a74652ac6a3c32bccb556dfce82ccb7c62f06ba50bc6750ea84a986",
+      "independent_audit_passed": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 4,
+      "method": "Continuous Newton theorem with strict interval certificates",
+      "case_certificate": "lowm_remaining/case_m4_newton_closure.json",
+      "case_sha256": "451c824e38ba5f8650249bca413a5d0f2433f4462b9b2454859336c4bf88c51e",
+      "independent_audit_passed": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 5,
+      "method": "Contact-band Schauder theorem",
+      "case_certificate": "lowm_remaining/case_m5_closure.json",
+      "case_sha256": "0f3bc465c0542c0b39818bdc872601d3f517e044e5963e960a1ead13205afa8e",
+      "finite_mixed_cells": 100,
+      "finite_derivative_cells": 490,
+      "exact_tail_overlap": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 6,
+      "method": "Contact-band Schauder theorem",
+      "case_certificate": "lowm_remaining/case_m6_closure.json",
+      "case_sha256": "d9aa3618749bd04d32f8561c145af31c0734646a1fd0ed7a6aa6802a1cfda8be",
+      "finite_mixed_cells": 2453,
+      "finite_derivative_cells": 0,
+      "exact_tail_overlap": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 7,
+      "method": "Contact-band Schauder theorem",
+      "case_certificate": "lowm_remaining/case_m7_closure.json",
+      "case_sha256": "23e5d6ea421bda9b1b68806b51a664ebd54d5e499e96683e076d9d0eddedf85f",
+      "finite_mixed_cells": 1857,
+      "finite_derivative_cells": 0,
+      "exact_tail_overlap": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 8,
+      "method": "Contact-band Schauder theorem with safe endpoint kernel replacement",
+      "finite_cells": 1318,
+      "exact_tail_overlap": true,
+      "case_existence_certified": true
+    },
+    {
+      "m": 9,
+      "method": "Analytic invariant set and rectangle compensation",
+      "M": "51/10",
+      "exact_scalar_replay_passed": true,
+      "rectangle_margin_lower_exact": "205207358780763499277/2638854047025000000000",
+      "case_existence_certified": true
+    },
+    {
+      "m": 10,
+      "method": "Analytic invariant set and rectangle compensation",
+      "M": "9/2",
+      "exact_scalar_replay_passed": true,
+      "rectangle_margin_lower_exact": "881342677656692147/686426496000000000",
+      "case_existence_certified": true
+    },
+    {
+      "m": 11,
+      "method": "Analytic invariant set and rectangle compensation",
+      "M": "21/5",
+      "exact_scalar_replay_passed": true,
+      "rectangle_margin_lower_exact": "4024631722109288668776841/1796162299454479687500000",
+      "case_existence_certified": true
+    }
+  ],
+  "auxiliary_physical_parameters": {
+    "certificate": "lowm_remaining/physical_parameters_m2_m3_m4_certificate.json",
+    "sha256": "e7c7d26b1755d5f8b009f2effb1001478d4a5512c9d1a4c7db58aa05b28d270c",
+    "independent_scalar_replay_passed": true,
+    "intervals": [
+      {
+        "m": 2,
+        "angular_velocity_interval": [
+          "0.159880056204125",
+          "0.159880065039875"
+        ]
+      },
+      {
+        "m": 3,
+        "angular_velocity_interval": [
+          "0.301251721731123",
+          "0.301251839540877"
+        ]
+      },
+      {
+        "m": 4,
+        "angular_velocity_interval": [
+          "0.353914749597039",
+          "0.353914837954361"
+        ]
+      }
+    ]
+  },
+  "exact_profile_decimal_coefficients_checked": 320,
+  "external_range": {
+    "authors": "De Huang, Jiajun Tong, Xiaopeng Zheng",
+    "title": "Uniformly Rotating Vortex Patches with 90-Degree Corners",
+    "identifier": "arXiv:2608.13134v2",
+    "theorem": "Theorem 1.1 and Remark 1.2",
+    "range": "all integers m>=12",
+    "url": "https://arxiv.org/html/2608.13134v2",
+    "status": "External preprint, version dated 2026-08-27; cited as an external mathematical theorem"
+  },
+  "integer_ranges_cover_all_m_ge_2": true,
+  "all_hypotheses_verified": true,
+  "global_m2_up_claim": true,
+  "proof_status": "Internal mathematical/computer-assisted proof; not external peer review or full proof-assistant formalization",
+  "scope_exclusions": [
+    "Global uniqueness",
+    "Stability",
+    "Membership in a prescribed global bifurcation branch",
+    "All external streamline properties"
+  ],
+  "expanded_dependency_count": 52339
+}
