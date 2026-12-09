@@ -23,7 +23,9 @@ python lowm_remaining/theory/certify_sharp_wedge_bounds_safe.py 2048 128
 
 For the wedge run, check that both `moment_below_5_6` and `near_boundary_above_minus_2_3` are true. The script's default mesh is too coarse to establish these two strict bounds, even when it exits successfully.
 
-The manuscript also documents a full replay against the original frozen evidence tree. The full interval-data archive and its hashed dependency tree are not included in this checkout, so these commands do not reproduce every source integration or the full global replay.
+## Full verification archive
+
+The [full reproducibility bundle](https://github.com/HandsomeSteven666/rotating-euler-vortex-patches-right-angle-corners/releases/tag/evidence-v1.0.0) includes the frozen interval data, verification scripts, and dependency hashes for symmetry orders 2–11. Download the named `vortex-evidence-portable.zip` asset, not GitHub's automatic source ZIP. Run the two commands in the archive's `README.txt` from its extracted root. The global verifier checks the archived evidence; it does not rerun each underlying adaptive integration.
 
 ## Disclosure
 
