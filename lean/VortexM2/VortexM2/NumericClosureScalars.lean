@@ -32,7 +32,7 @@ theorem oldCenterTotalRadius_log_upper :
 
 theorem top_scalar_contraction_bound {Γ Z : ℝ}
     (hΓ0 : 0 ≤ Γ) (hΓ : Γ ≤ preconditionerCap)
-    (hZ : Z ≤ 8548597254964 / 10000000000000) :
+    (hZ : Z ≤ 85601 / 100000) :
     Z + Γ*750*oldCenterTotalRadius*(1-Real.log oldCenterTotalRadius) < contractionCap := by
   have hL := oldCenterTotalRadius_log_upper
   have hΓco : 0 ≤ Γ*750*oldCenterTotalRadius := by unfold oldCenterTotalRadius; positivity
@@ -40,7 +40,7 @@ theorem top_scalar_contraction_bound {Γ Z : ℝ}
   have hPc : (0:ℝ) ≤ (750*oldCenterTotalRadius)*((1983619618792:ℝ)/100000000000) := by
     norm_num [oldCenterTotalRadius]
   have hG := mul_le_mul_of_nonneg_right hΓ hPc
-  have hLast : (8548597254964:ℝ)/10000000000000 +
+  have hLast : (85601:ℝ)/100000 +
       preconditionerCap*(750*oldCenterTotalRadius)*((1983619618792:ℝ)/100000000000) < contractionCap := by
     norm_num [preconditionerCap,contractionCap,oldCenterTotalRadius]
   linarith only [hZ,hM,hG,hLast]
@@ -52,25 +52,25 @@ end VortexM2
 namespace VortexM2
 
 theorem m2_preconditioner_quotient_cap {S a : ℝ}
-    (hS : S ≤ 21602158450682189 / 1000000000000000)
-    (ha : 22806685388786718 / 1000000000000000000 ≤ a) :
+    (hS : S ≤ 43 / 2)
+    (ha : 57 / 2500 ≤ a) :
     S/a < preconditionerCap := by
   have hp : (0:ℝ) < preconditionerCap := by norm_num [preconditionerCap]
   have hap : (0:ℝ) < a := lt_of_lt_of_le (by norm_num) ha
   apply (div_lt_iff₀ hap).2
   have H := mul_le_mul_of_nonneg_left ha hp.le
-  have hB : (21602158450682189 : ℝ)/1000000000000000 <
-      preconditionerCap*(22806685388786718/1000000000000000000) := by
+  have hB : (43 : ℝ)/2 <
+      preconditionerCap*(57/2500) := by
     norm_num [preconditionerCap]
   exact (hS.trans_lt hB).trans_le H
 
 /-- Scalar residual correction after analytic bounds on the base profile. -/
 theorem m2_corrected_baseline_scalar {ZT Γ β Y0 : ℝ}
-    (hZT : ZT ≤ 854852419499551741 / 1000000000000000000)
+    (hZT : ZT ≤ 107 / 125)
     (hΓ : Γ≤preconditionerCap)
     (hβ0 : 0≤β) (hβ : β ≤ 3141592653589793239 / 1000000000000000000)
-    (hY0 : 0≤Y0) (hY : Y0 ≤ 2455243848902596 / 1000000000000000000000000) :
-    ZT+Γ*β*Y0 < 8548597254964 / 10000000000000 := by
+    (hY0 : 0≤Y0) (hY : Y0 ≤ 26 / 10000000000) :
+    ZT+Γ*β*Y0 < 85601 / 100000 := by
   have hΓβ := mul_le_mul hΓ hβ hβ0 (by norm_num [preconditionerCap])
   have h := mul_le_mul hΓβ hY hY0 (by norm_num [preconditionerCap])
   have H := add_le_add hZT h

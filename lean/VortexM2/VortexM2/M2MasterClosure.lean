@@ -7,48 +7,28 @@ import VortexM2.ScalarBarriersM9To11
 open Set MeasureTheory Filter
 namespace VortexM2
 
-/-! # Master `m = 2` Closure Theorem & Certified Evidence Interface
+/-!
+# Conditional two-fold existence with rounded budgets
 
-Unifies:
-1. **1A Pure 3-Axiom Analytic Core** (`[propext, Classical.choice, Quot.sound]`):
-   - Exact 2-fold patch geometry, right-angle corner chart, weak Euler equation, and C¹ frontier
-     off the two corners (`CertifiedTwoCornerGeometry`);
-   - Exact Banach-space Fréchet derivative, recentering shift (`recenter_shift_norm_bound_short`),
-     wide-cone near/far boundary-operator modulus (`BoundaryOperatorModulus`), ODE derivative
-     modulus (`FullDerivativeModulus` — `hMod` completely eliminated), backward residual recovery
-     (`BackwardResidualRecovery` — `Y_0`, `M_res`, `D_op`, `D_inv`, `T`, `hD0_eq`, `hD0_cap`
-     completely eliminated), and Mellin corner-cancellation identities (`MellinAlgebra`);
-   - Unconditional `m = 9, 10, 11` scalar + rectangle compensation barriers (`ScalarBarriersM9To11`).
-2. **1B Low-Memory Pure-Init Machine Certificates** (`[propext, Lean.ofReduceBool]`):
-   - All 128 rows of the `m = 2` Woodbury finite block `‖I - R Q‖_∞ < 3772 / 10^6` and
-     `‖R‖_∞ ≤ 20.998511` (`FiniteInverseAllRows`, `FiniteInverseNeumann`);
-   - All 128 rows/cells of the `m = 2` signed-density inverse norm (`‖S⁻¹‖ ≤ 21.602158450682189`)
-     and localized signed preconditioned defect (`Z_T ≤ 0.854852419499551741`) (`SignedDensityPureCert`).
-3. **Minimal Continuous-Quadrature Interface (`M2ContinuumQuadratureCertificate`)**:
-   - Explicitly isolates the 3 Arb-certified continuous-variable integral enclosures (diagonal
-     multiplier `a_*`, principal derivative norm `B_0`, recentered residual `Y_1`, and continuous
-     128-node Woodbury realization) with zero `sorry` and zero custom `axiom`.
+The finite integer checks do not assert continuous quadrature bounds.
+Use the prefix-32 envelope from newton_tail/m2_prefix32_selected_certificate.json.
+The remaining hypotheses are precisely the fields of the structure below.
 -/
 
-/-- Exact real scalar closure of `lem:woodbury`(iii) signed density inverse bound:
-`1 + 20.398939322172 + 0.203219128509 ≤ 21602158450682189 / 10^15`. -/
+/-- Neumann majorant for the norm of the signed combination of rows,
+using the same row defect bound as for the localized moments. -/
 theorem m2_signed_density_S_inv_scalar_cap :
-    (1 : ℝ) + (20398939322172000000000000000 : ℝ) / 10 ^ 27 +
-      (203219128509 : ℝ) / 10 ^ 12 ≤
-      21602158450682189 / 1000000000000000 := by
+    (1 : ℝ) + (204 / 10) / (1 - 4 / 1000) ≤ 43 / 2 := by
   norm_num
 
-/-- Minimal continuous-quadrature certificate interface for `m = 2` (matching the 160–512 bit Arb
-certificates archived in `vortex-evidence-portable.zip`: `continuum_m2_root_v4`,
-`density_inverse_finite_block_m2_n128`, `signed_density_defect_m2_certificate.json`, and
-`global_residual_m2_recentered_certificate.json`). -/
+/-- Continuous bounds for the old operator center and the new residual center. -/
 structure M2ContinuumQuadratureCertificate where
   /-- Strict transversality lower bound `a_* ≤ B_{G₀}(d) / (d L(d))` on `[0, π]`. -/
-  hMult_lo : ∀ d : PhaseInterval, 22806685388786718 / 1000000000000000000 ≤ oldCenter_multiplierMap d
-  /-- Principal boundary-operator norm cap `‖B_{G₀}‖ ≤ 1.5343965213305104`. -/
-  hB0 : ‖oldCenter_principalDerivative‖ ≤ 15343965213305104 / 10000000000000000
-  /-- Recentered weighted residual cap `‖F(G₁)‖ ≤ 1.913037182205508 × 10⁻¹³`. -/
-  hRes_tight : ‖newCenter_residualExtension 0‖ ≤ 1913037182205508 / 10000000000000000000000000000
+  hMult_lo : ∀ d : PhaseInterval, 57 / 2500 ≤ oldCenter_multiplierMap d
+  /-- Principal boundary-operator norm cap `‖B_{G₀}‖ ≤ 1.6`. -/
+  hB0 : ‖oldCenter_principalDerivative‖ ≤ 8 / 5
+  /-- Recentered weighted residual cap `‖F(G₁)‖ ≤ 2.4 × 10⁻¹³`. -/
+  hRes_tight : ‖newCenter_residualExtension 0‖ ≤ residualCap
   /-- Continuous 128-node hat interpolation projection `P_N` and Woodbury inverse `S_inv`. -/
   P_N : WeightedBanach →L[ℝ] WeightedBanach
   S_inv : WeightedBanach →L[ℝ] WeightedBanach
@@ -58,10 +38,10 @@ structure M2ContinuumQuadratureCertificate where
   hS_right : (ContinuousLinearMap.id ℝ WeightedBanach +
     P_N.comp ((oldCenter_diagInv (by norm_num) hMult_lo).comp oldCenter_sourceGraphOperator)).comp S_inv =
     ContinuousLinearMap.id ℝ WeightedBanach
-  hSinv : ‖S_inv‖ ≤ 21602158450682189 / 1000000000000000
+  hSinv : ‖S_inv‖ ≤ 43 / 2
   hZT : ‖S_inv.comp ((ContinuousLinearMap.id ℝ WeightedBanach - P_N).comp
     ((oldCenter_diagInv (by norm_num) hMult_lo).comp oldCenter_sourceGraphOperator))‖ ≤
-    854852419499551741 / 1000000000000000000
+    107 / 125
 
 /-- Master `m = 2` existence theorem: existence of a simply connected, 2-fold symmetric,
 uniformly rotating Euler vortex patch with exactly two 90° corners and C¹ frontier off the

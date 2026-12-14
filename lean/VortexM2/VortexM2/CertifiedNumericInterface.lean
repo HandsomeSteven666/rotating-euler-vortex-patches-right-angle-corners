@@ -6,7 +6,7 @@ namespace VortexM2
 theorem actualClosure_of_baseline_operator_caps
     (A D0 : WeightedBanach →L[ℝ] WeightedBanach)
     (hA : Function.Injective A) (hGamma : ‖A‖ ≤ preconditionerCap)
-    (hOld : ‖newtonDerivative A D0‖ ≤ 8548597254964 / 10000000000000)
+    (hOld : ‖newtonDerivative A D0‖ ≤ 85601 / 100000)
     (hRes : ‖newCenter_residualExtension 0‖ ≤ residualCap)
     (hMod : ∀ x∈newCenter_domain, ‖newCenter_derivativeExtension x-D0‖ ≤
       750*oldCenterTotalRadius*(1-Real.log oldCenterTotalRadius)) :

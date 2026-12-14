@@ -9,12 +9,12 @@ namespace VortexM2
 Eliminates `Y0`, `M_res`, `D_op`, `D_inv`, `T`, `hD0_eq`, and `hD0_cap` purely analytically
 (1A, 3 axioms `[propext, Classical.choice, Quot.sound]`):
 - `log_recenter_inv_upper`: `-Real.log (1 / 625000000) < 20253262208 / 10^9`;
-- `m2_backward_residual_recovery`: recovers `‖oldCenter_residualGraph‖ ≤ 2455243848902596 / 10^24`
+- `m2_backward_residual_recovery`: recovers `‖oldCenter_residualGraph‖ ≤ 2.6 × 10⁻⁹`
   and `‖oldCenter_derivative‖ ≤ 20` from `hRes_tight` and `‖oldCenter_principalDerivative‖ ≤ B₀`;
-- `m2_diagonal_inverse_of_multiplier_lower`: constructs exact two-sided inverse `D_inv` of
+- `oldCenter_diag_factorization` constructs an exact two-sided inverse `D_inv` of
   `D_op = -weightedMultiply oldCenter_multiplierMap` with `‖D_inv‖ ≤ 1 / a_*`;
 - `m2_existence_of_minimal_continuum_caps`: reduces `m = 2` existence solely to `hMult_lo`,
-  `hB0_cap`, `hRes_tight`, and the Woodbury preconditioner `S_inv` for `I + P_N T`.
+  `hB0`, `hRes_tight`, and the Woodbury preconditioner `S_inv` for `I + P_N T`.
 -/
 
 /-- Exact upper bound `-log(1 / 625000000) < 20.253262208` via 18-term exponential series. -/
@@ -39,22 +39,22 @@ theorem log_recenter_inv_upper :
   exact hlog
 
 /-- Backward residual recovery (`lem:recover-Y0`, `m = 2`):
-from `‖newCenter_residualExtension 0‖ ≤ 1913037182205508 / 10^28` and
-`‖oldCenter_principalDerivative‖ ≤ 15343965213305104 / 10^16`, recovers
-`‖oldCenter_residualGraph‖ ≤ 2455243848902596 / 10^24`,
-`‖weightedMultiply oldCenter_residualCorrectionMap‖ ≤ π * (2455243848902596 / 10^24)`,
+from `‖newCenter_residualExtension 0‖ ≤ 2.4 × 10⁻¹³` and
+`‖oldCenter_principalDerivative‖ ≤ 1.6`, recovers
+`‖oldCenter_residualGraph‖ ≤ 2.6 × 10⁻⁹`,
+`‖weightedMultiply oldCenter_residualCorrectionMap‖ ≤ π * (2.6 × 10⁻⁹)`,
 and `‖oldCenter_derivative‖ ≤ 20`. -/
 theorem m2_backward_residual_recovery
-    (hB0 : ‖oldCenter_principalDerivative‖ ≤ 15343965213305104 / 10000000000000000)
-    (hRes_tight : ‖newCenter_residualExtension 0‖ ≤ 1913037182205508 / 10000000000000000000000000000) :
-    ‖oldCenter_residualGraph‖ ≤ 2455243848902596 / 1000000000000000000000000 ∧
+    (hB0 : ‖oldCenter_principalDerivative‖ ≤ 8 / 5)
+    (hRes_tight : ‖newCenter_residualExtension 0‖ ≤ residualCap) :
+    ‖oldCenter_residualGraph‖ ≤ 26 / 10000000000 ∧
     ‖weightedMultiply oldCenter_residualCorrectionMap‖ ≤
-      Real.pi * (2455243848902596 / 1000000000000000000000000) ∧
+      Real.pi * (26 / 10000000000) ∧
     ‖oldCenter_derivative‖ ≤ 20 := by
   let δ : ℝ := 1 / 625000000
-  let Y1 : ℝ := 1913037182205508 / 10000000000000000000000000000
-  let B0 : ℝ := 15343965213305104 / 10000000000000000
-  let Y0 : ℝ := 2455243848902596 / 1000000000000000000000000
+  let Y1 : ℝ := residualCap
+  let B0 : ℝ := 8 / 5
+  let Y0 : ℝ := 26 / 10000000000
   have hδ0 : 0 < δ := by norm_num [δ]
   have hδ_le_Sig : δ ≤ oldCenterTotalRadius := by norm_num [δ, oldCenterTotalRadius]
   have hv : ‖oldCenter_shift‖ ≤ oldCenterTotalRadius := oldCenter_shift_norm_le.trans hδ_le_Sig
@@ -95,11 +95,11 @@ theorem m2_backward_residual_recovery
       have hΦ_nn : 0 ≤ modulusPrimitive δ / δ := by
         rw [modulusPrimitive, if_neg hδ0.ne']
         exact div_nonneg (mul_nonneg (sq_nonneg δ) (by linarith)) hδ0.le
-      dsimp only [Y1, B0, δ]; positivity
+      dsimp only [Y1, residualCap, B0, δ]; positivity
     have hprod := mul_le_mul hexp_le hinner hinner_nn (by norm_num [δ])
     have hnum : (1 / (1 - (3141592653589793239 / 1000000000000000000 : ℝ) * δ)) *
         (Y1 + B0 * δ + 650 * δ * (δ * (3 / 4 + (20253262208 / 1000000000 : ℝ) / 2))) ≤ Y0 := by
-      norm_num [δ, Y1, B0, Y0]
+      norm_num [δ, Y1, residualCap, B0, Y0]
     exact hprod.trans hnum
   -- Pointwise ODE backward recovery for every d ∈ PhaseInterval
   have hY0_norm : ‖oldCenter_residualGraph‖ ≤ Y0 := by
@@ -273,7 +273,7 @@ theorem m2_backward_residual_recovery
     have htri := norm_sub_le oldCenter_principalDerivative (weightedMultiply oldCenter_residualCorrectionMap)
     have hpi_le : Real.pi < 3.15 := Real.pi_lt_d2
     have hM_le : Real.pi * Y0 ≤ 3.15 * Y0 := mul_le_mul_of_nonneg_right hpi_le.le (by norm_num [Y0])
-    have hnum : (15343965213305104 / 10000000000000000 : ℝ) + 3.15 * Y0 ≤ 20 := by norm_num [Y0]
+    have hnum : (8 / 5 : ℝ) + 3.15 * Y0 ≤ 20 := by norm_num [Y0]
     exact htri.trans ((add_le_add hB0 (hMres_norm.trans hM_le)).trans hnum)
   exact ⟨hY0_norm, hMres_norm, hD0_cap⟩
 
@@ -332,13 +332,13 @@ theorem oldCenter_diag_factorization {aS : ℝ} (haS_pos : 0 < aS)
     field_simp [hne d]; ring
   exact ⟨hleft, hright, hDinv, hD0⟩
 
-/-- Minimal-interface `m = 2` existence theorem (all analytic moduli, ODE recovery,
-diagonal factorization, and `hMod` completely proved in pure 3-axiom Lean):
-depends ONLY on the three continuous-quadrature enclosures at `oldCenter` / `newCenter`. -/
+/-- Conditional existence for m = 2. Besides the three center estimates,
+this requires the projection, its Woodbury inverse, both inverse identities,
+and the inverse and localized defect estimates. -/
 theorem m2_existence_of_minimal_continuum_caps
-    (hMult_lo : ∀ d : PhaseInterval, 22806685388786718 / 1000000000000000000 ≤ oldCenter_multiplierMap d)
-    (hB0 : ‖oldCenter_principalDerivative‖ ≤ 15343965213305104 / 10000000000000000)
-    (hRes_tight : ‖newCenter_residualExtension 0‖ ≤ 1913037182205508 / 10000000000000000000000000000)
+    (hMult_lo : ∀ d : PhaseInterval, 57 / 2500 ≤ oldCenter_multiplierMap d)
+    (hB0 : ‖oldCenter_principalDerivative‖ ≤ 8 / 5)
+    (hRes_tight : ‖newCenter_residualExtension 0‖ ≤ residualCap)
     (P_N S_inv : WeightedBanach →L[ℝ] WeightedBanach)
     (hS_left : S_inv.comp (ContinuousLinearMap.id ℝ WeightedBanach +
       P_N.comp ((oldCenter_diagInv (by norm_num) hMult_lo).comp oldCenter_sourceGraphOperator)) =
@@ -346,17 +346,15 @@ theorem m2_existence_of_minimal_continuum_caps
     (hS_right : (ContinuousLinearMap.id ℝ WeightedBanach +
       P_N.comp ((oldCenter_diagInv (by norm_num) hMult_lo).comp oldCenter_sourceGraphOperator)).comp S_inv =
       ContinuousLinearMap.id ℝ WeightedBanach)
-    (hSinv : ‖S_inv‖ ≤ 21602158450682189 / 1000000000000000)
+    (hSinv : ‖S_inv‖ ≤ 43 / 2)
     (hZT : ‖S_inv.comp ((ContinuousLinearMap.id ℝ WeightedBanach - P_N).comp
       ((oldCenter_diagInv (by norm_num) hMult_lo).comp oldCenter_sourceGraphOperator))‖ ≤
-      854852419499551741 / 1000000000000000000) :
+      107 / 125) :
     ∃ x ∈ newCenter_domain, CertifiedTwoCornerGeometry
       (trialProfile (clampedCandidate newCoefficients) (weightedBanachEquiv x)) := by
-  have haS_pos : (0 : ℝ) < 22806685388786718 / 1000000000000000000 := by norm_num
+  have haS_pos : (0 : ℝ) < 57 / 2500 := by norm_num
   obtain ⟨_, hMres, hD0_cap⟩ := m2_backward_residual_recovery hB0 hRes_tight
   obtain ⟨hD_left, hD_right, hDinv, hD0_eq⟩ := oldCenter_diag_factorization haS_pos hMult_lo
-  have hRes : ‖newCenter_residualExtension 0‖ ≤ residualCap :=
-    hRes_tight.trans (by norm_num [residualCap])
   exact m2_existence_of_woodbury_and_residual_certificates_no_hMod
     oldCenter_diagOp (oldCenter_diagInv haS_pos hMult_lo)
     (ContinuousLinearMap.id ℝ WeightedBanach +
@@ -364,7 +362,7 @@ theorem m2_existence_of_minimal_continuum_caps
     S_inv P_N ((oldCenter_diagInv haS_pos hMult_lo).comp oldCenter_sourceGraphOperator)
     (weightedMultiply oldCenter_residualCorrectionMap)
     hD0_eq hD0_cap hD_left hD_right hS_left hS_right rfl
-    le_rfl hDinv hSinv le_rfl hZT le_rfl (by norm_num) le_rfl hMres hRes
+    le_rfl hDinv hSinv le_rfl hZT le_rfl (by norm_num) le_rfl hMres hRes_tight
 
 #print axioms log_recenter_inv_upper
 #print axioms m2_backward_residual_recovery

@@ -543,6 +543,7 @@ def chebJet256Loop (w w2 : I256) : ℕ → Jet256 × Bool
 def chebJet256 (w : I256) (n : ℕ) : Jet256 := (chebJet256Loop w (mul two w) n).1
 def chebJet256Check (w : I256) (n : ℕ) : Bool := (chebJet256Loop w (mul two w) n).2
 
+set_option exponentiation.threshold 512 in
 private theorem chebJet256Loop_mulSafe (w w2 : I256) :
     ∀ n, (chebJet256Loop w w2 n).2 = true → mulSafe two w = true
   | 0, h => h

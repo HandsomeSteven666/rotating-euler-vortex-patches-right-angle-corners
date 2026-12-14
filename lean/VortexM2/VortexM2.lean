@@ -162,7 +162,6 @@ import VortexM2.ComplexPanelLogLower
 import VortexM2.ComplexProfileExtension
 import VortexM2.LaurentAnnulusBound
 import VortexM2.AnalyticRegularSource
-import VortexM2.AnalyticRegularSource
 import VortexM2.RegularSourceNeighborhood
 import VortexM2.RegularPanelJoukowski
 import VortexM2.LaurentFourier
@@ -263,3 +262,8 @@ import VortexM2.MfoldStreamSymmetry
 import VortexM2.MfoldFrontierC1
 import VortexM2.MfoldRegularityInterface
 import VortexM2.AllMGe2StrictAlignment
+import VortexM2.Active
+import VortexM2.Stage3
+import VortexM2.Stage4
+import VortexM2.Stage5
+import VortexM2.Stage6

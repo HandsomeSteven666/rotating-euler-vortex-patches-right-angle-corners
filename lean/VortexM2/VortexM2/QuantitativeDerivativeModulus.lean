@@ -27,17 +27,17 @@ theorem m2_total_radius_in_modulus_range :
   constructor <;> norm_num [oldCenterTotalRadius]
 
 /-- Transversality margin for `m = 2` at `oldCenterTotalRadius`:
-`110 * Σ * (1 - log Σ) < a_* = 22806685388786718 / 1000000000000000000`
+`110 * Σ * (1 - log Σ) < a_* = 57 / 2500`
 (so strict transversality `B_{G_*}(d) > 0` holds uniformly on the entire recentered ball). -/
 theorem m2_transversality_loss_lt_aStar :
     110 * oldCenterTotalRadius * (1 - Real.log oldCenterTotalRadius) <
-      (22806685388786718 : ℝ) / 1000000000000000000 := by
+      (57 : ℝ) / 2500 := by
   have hlog := oldCenterTotalRadius_log_upper
   have hpos : (0 : ℝ) < 110 * oldCenterTotalRadius := by
     unfold oldCenterTotalRadius; positivity
   have h1 := mul_lt_mul_of_pos_left hlog hpos
   have h2 : 110 * oldCenterTotalRadius * ((1983619618792 : ℝ) / 100000000000) <
-      (22806685388786718 : ℝ) / 1000000000000000000 := by
+      (57 : ℝ) / 2500 := by
     norm_num [oldCenterTotalRadius]
   exact h1.trans h2
 
@@ -88,14 +88,14 @@ theorem m2_existence_of_woodbury_and_residual_certificates
     (hS_right : S_op.comp S_inv = ContinuousLinearMap.id ℝ WeightedBanach)
     (hS_def : S_op = ContinuousLinearMap.id ℝ WeightedBanach + P_N.comp T)
     {aS S_norm ZT Y0 : ℝ}
-    (haS : 22806685388786718 / 1000000000000000000 ≤ aS)
+    (haS : 57 / 2500 ≤ aS)
     (hDinv : ‖D_inv‖ ≤ 1 / aS)
     (hSinv : ‖S_inv‖ ≤ S_norm)
-    (hS_cap : S_norm ≤ 21602158450682189 / 1000000000000000)
+    (hS_cap : S_norm ≤ 43 / 2)
     (hZT : ‖S_inv.comp ((ContinuousLinearMap.id ℝ WeightedBanach - P_N).comp T)‖ ≤ ZT)
-    (hZT_cap : ZT ≤ 854852419499551741 / 1000000000000000000)
+    (hZT_cap : ZT ≤ 107 / 125)
     (hY0_nn : 0 ≤ Y0)
-    (hY0_cap : Y0 ≤ 2455243848902596 / 1000000000000000000000000)
+    (hY0_cap : Y0 ≤ 26 / 10000000000)
     (hMres : ‖M_res‖ ≤ Real.pi * Y0)
     (hRes : ‖newCenter_residualExtension 0‖ ≤ residualCap)
     (hMod : ∀ x ∈ newCenter_domain,
@@ -118,7 +118,7 @@ theorem m2_existence_of_woodbury_and_residual_certificates
   have hS_left' : S_inv.comp (ContinuousLinearMap.id ℝ WeightedBanach + P_N.comp T) =
       ContinuousLinearMap.id ℝ WeightedBanach := by
     rwa [← hS_def]
-  have hOld : ‖newtonDerivative A D0‖ ≤ 8548597254964 / 10000000000000 := by
+  have hOld : ‖newtonDerivative A D0‖ ≤ 85601 / 100000 := by
     have hdef : ‖newtonDerivative A D0‖ ≤
         ‖S_inv.comp ((ContinuousLinearMap.id ℝ WeightedBanach - P_N).comp T)‖ + ‖A‖ * ‖M_res‖ :=
       woodbury_defect_norm_le D_op D_inv S_inv P_N T M_res hD_left hS_left'

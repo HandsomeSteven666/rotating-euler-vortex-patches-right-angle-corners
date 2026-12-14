@@ -503,14 +503,14 @@ theorem m2_existence_of_woodbury_and_residual_certificates_no_hMod
     (hS_right : S_op.comp S_inv = ContinuousLinearMap.id ℝ WeightedBanach)
     (hS_def : S_op = ContinuousLinearMap.id ℝ WeightedBanach + P_N.comp T)
     {aS S_norm ZT Y0 : ℝ}
-    (haS : 22806685388786718 / 1000000000000000000 ≤ aS)
+    (haS : 57 / 2500 ≤ aS)
     (hDinv : ‖D_inv‖ ≤ 1 / aS)
     (hSinv : ‖S_inv‖ ≤ S_norm)
-    (hS_cap : S_norm ≤ 21602158450682189 / 1000000000000000)
+    (hS_cap : S_norm ≤ 43 / 2)
     (hZT : ‖S_inv.comp ((ContinuousLinearMap.id ℝ WeightedBanach - P_N).comp T)‖ ≤ ZT)
-    (hZT_cap : ZT ≤ 854852419499551741 / 1000000000000000000)
+    (hZT_cap : ZT ≤ 107 / 125)
     (hY0_nn : 0 ≤ Y0)
-    (hY0_cap : Y0 ≤ 2455243848902596 / 1000000000000000000000000)
+    (hY0_cap : Y0 ≤ 26 / 10000000000)
     (hMres : ‖M_res‖ ≤ Real.pi * Y0)
     (hRes : ‖newCenter_residualExtension 0‖ ≤ residualCap) :
     ∃ x ∈ newCenter_domain, CertifiedTwoCornerGeometry

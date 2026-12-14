@@ -6,9 +6,15 @@ namespace VortexM2
 noncomputable section
 
 def radius : ℝ := 1 / 200000000
-def contractionCap : ℝ := 94786307065 / 100000000000
-def preconditionerCap : ℝ := 94718535739 / 100000000
-def residualCap : ℝ := 19130371823 / 100000000000000000000000
+/-- Rounded bounds for the 128-node prefix-32 envelope. -/
+def contractionCap : ℝ := 19 / 20
+def preconditionerCap : ℝ := 944
+def residualCap : ℝ := 24 / 100000000000000
+
+theorem m2_relaxed_selfmap_slack :
+    radius - (preconditionerCap * residualCap + contractionCap * radius) =
+      2344 / 100000000000000 := by
+  norm_num [preconditionerCap, residualCap, contractionCap, radius]
 
 theorem scalar_ball_margin :
     preconditionerCap * residualCap + contractionCap * radius < radius := by

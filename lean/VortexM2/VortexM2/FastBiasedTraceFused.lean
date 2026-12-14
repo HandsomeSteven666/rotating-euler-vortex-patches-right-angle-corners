@@ -1,4 +1,5 @@
 import VortexM2.FastBiasedCheb
+import VortexM2.FastBiasedClenshaw256
 import VortexM2.ArchiveForcingFormula
 
 open Set Finset MeasureTheory
@@ -124,7 +125,7 @@ end BInt256
 
 namespace BInt
 
-/-- Single-pass profile + slope evaluator returning `((G s, G' s), ok)`. -/
+/-- Single-pass profile + slope evaluator returning `((G s, G' s), ok)` via fast 256-bit Point-Clenshaw. -/
 def evalProfileAndSlopeRun (s logArgW : BInt) : (BInt × BInt) × Bool :=
   let sOver2Pi := divPos s twoPiB
   let oneMinusS2Pi := one.sub sOver2Pi
@@ -133,7 +134,7 @@ def evalProfileAndSlopeRun (s logArgW : BInt) : (BInt × BInt) × Bool :=
   let arg := divPos twoA piB
   let zDen := one.sub logArgW
   let z := zDen.invPos
-  let ((p, pd), chebOk) := BInt256.evalChebMidpointRun z
+  let ((p, pd), chebOk) := BInt256.evalChebClenshawRun z
   let zp := z.mul p
   let oneMinusZP := one.sub zp
   let prof := a.mul oneMinusZP
@@ -161,13 +162,44 @@ theorem encloses_evalProfileAndSlopeRun {s logArgW : BInt} {x : ℝ}
     (hok : (evalProfileAndSlopeRun s logArgW).2 = true) :
     (evalProfileAndSlopeRun s logArgW).1.1.Encloses (initialNewtonProfile x) ∧
     (evalProfileAndSlopeRun s logArgW).1.2.Encloses (deriv initialNewtonProfile x) := by
-  have heq : (evalProfileAndSlopeRun s logArgW).1 = evalProfileAndSlope s logArgW ∧
-      (evalProfileAndSlopeRun s logArgW).2 = evalProfileAndSlopeCheck s logArgW := by
-    unfold evalProfileAndSlopeRun evalProfileAndSlope evalProfileAndSlopeCheck
-    simp only [BInt256.evalChebMidpointRun_eq, and_self]
-  rw [heq.1]
-  rw [heq.2] at hok
-  exact encloses_evalProfileAndSlope hs hx hok
+  unfold evalProfileAndSlopeRun at hok ⊢
+  dsimp only at hok ⊢
+  simp only [Bool.and_eq_true] at hok
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, hcheb⟩,
+    h12⟩, h13⟩, h14⟩, h15⟩, h16⟩, h17⟩, h18⟩, h19⟩, h20⟩, h21⟩, h22⟩ := hok
+  have ha : (s.mul (one.sub (divPos s twoPiB))).Encloses (centerA x) :=
+    encloses_mul_of_true hs (encloses_sub_of_true encloses_one
+      (encloses_divPos_of_true hs twoPiB_sound h1) h2) h3
+  have harg : (divPos (twoB.mul (s.mul (one.sub (divPos s twoPiB)))) piB).Encloses (centerArg x) :=
+    encloses_divPos_of_true (encloses_mul_of_true encloses_twoB ha h4) piB_sound h5
+  have hlog : logArgW.Encloses (Real.log (centerArg x)) :=
+    encloses_logWitness harg h6
+  have hzDen : (one.sub logArgW).Encloses (1 - Real.log (centerArg x)) :=
+    encloses_sub_of_true encloses_one hlog h7
+  have hz : ((one.sub logArgW).invPos).Encloses (centerZ x) := by
+    unfold centerZ
+    rw [if_neg hx.1.ne', ← one_div, one_div]
+    exact encloses_invPos_of_true hzDen h8
+  obtain ⟨hp, hpd⟩ := BInt256.encloses_evalChebClenshawRun hz hcheb
+  have hzp := encloses_mul_of_true hz hp h12
+  have h1zp := encloses_sub_of_true encloses_one hzp h13
+  constructor
+  · have he : initialNewtonProfile x = newCenter x := by
+      change clampedCandidate newCoefficients x + extendedPerturbation
+        (weightedBanachEquiv (0 : WeightedBanach)) x = newCenter x
+      rw [show clampedCandidate newCoefficients x = newCenter x from
+        clampedCandidate_matches newCoefficients (⟨x, ⟨hx.1.le, hx.2.le⟩⟩ : PhaseInterval)]
+      simp [extendedPerturbation, weightedBanachEquiv]
+    rw [he]
+    exact encloses_mul_of_true ha h1zp h14
+  · rw [initial_profile_deriv_eq_mono hx, monoExpr_eq, pow_two]
+    have hz2 := encloses_mul_of_true hz hz h15
+    have hzpd := encloses_mul_of_true hz hpd h16
+    have hpzpd := encloses_add_of_true hp hzpd h17
+    have hterm := encloses_mul_of_true hz2 hpzpd h18
+    have hv := encloses_sub_of_true encloses_one (encloses_divPos_of_true hs piB_sound h19) h20
+    have hbr := encloses_sub_of_true h1zp hterm h21
+    exact encloses_mul_of_true hv hbr h22
 
 /-- Single-pass `realRegTrace` evaluator returning `(val, ok)`. -/
 def evalRegTraceRun (d t p s logArgW logRatioW : BInt) : BInt × Bool :=
@@ -202,17 +234,33 @@ theorem encloses_evalRegTraceRun {d t p s logArgW logRatioW : BInt} {dv tv pv sv
     (hsv : sv ∈ Ioo (0 : ℝ) Real.pi)
     (hok : (evalRegTraceRun d t p s logArgW logRatioW).2 = true) :
     (evalRegTraceRun d t p s logArgW logRatioW).1.Encloses (realRegTrace dv tv pv sv) := by
-  have heq : (evalRegTraceRun d t p s logArgW logRatioW).1 = evalRegTrace t p s logArgW logRatioW ∧
-      (evalRegTraceRun d t p s logArgW logRatioW).2 = evalRegTraceCheck d t p s logArgW logRatioW := by
-    unfold evalRegTraceRun evalRegTrace evalRegTraceCheck
-    have hps : (evalProfileAndSlopeRun s logArgW).1 = evalProfileAndSlope s logArgW ∧
-        (evalProfileAndSlopeRun s logArgW).2 = evalProfileAndSlopeCheck s logArgW := by
-      unfold evalProfileAndSlopeRun evalProfileAndSlope evalProfileAndSlopeCheck
-      simp only [BInt256.evalChebMidpointRun_eq, and_self]
-    simp only [hps.1, hps.2, and_self]
-  rw [heq.1]
-  rw [heq.2] at hok
-  exact encloses_evalRegTrace hd ht hp hs hsv hok
+  unfold evalRegTraceRun at hok ⊢
+  dsimp only at hok ⊢
+  simp only [Bool.and_eq_true] at hok
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hprof, hneg⟩, hexp⟩, hcg⟩, hcs⟩, hsubN⟩, hNpos⟩,
+    htd⟩, hctd⟩, hsd⟩, hcsd⟩, hsubD⟩, hDpos⟩, hdivND⟩, hlogR⟩, hgpsp⟩, hfac1⟩, hfac2⟩, hmul⟩ := hok
+  obtain ⟨hgs, hgps⟩ := encloses_evalProfileAndSlopeRun hs hsv hprof
+  have heNeg := encloses_expB (encloses_neg_of_true hgs hneg) hexp
+  have hN : ((coshB (evalProfileAndSlopeRun s logArgW).1.1).sub (cosB s)).Encloses
+      (kernelN sv (initialNewtonProfile sv)) :=
+    encloses_sub_of_true (encloses_coshB hgs hcg) (encloses_cosB hs hcs) hsubN
+  have hD : ((coshB (t.sub (evalProfileAndSlopeRun s logArgW).1.1)).sub (cosB (s.sub d))).Encloses
+      (kernelDminus dv tv sv (initialNewtonProfile sv)) := by
+    unfold kernelDminus
+    exact encloses_sub_of_true
+      (encloses_coshB (encloses_sub_of_true ht hgs htd) hctd)
+      (encloses_cosB (encloses_sub_of_true hs hd hsd) hcsd) hsubD
+  have hN_pos := pos_of_invPosSafeB hN hNpos
+  have hD_pos := pos_of_invPosSafeB hD hDpos
+  have hlog : logRatioW.Encloses
+      (Real.log (kernelN sv (initialNewtonProfile sv)) -
+       Real.log (kernelDminus dv tv sv (initialNewtonProfile sv))) := by
+    rw [← Real.log_div hN_pos.ne' hD_pos.ne']
+    exact encloses_logWitness (encloses_divPos_of_true hN hD hdivND) hlogR
+  rw [realRegTrace_eq_exp_log hsv hN_pos.le hD_pos.le]
+  exact encloses_mul_of_true
+    (encloses_mul_of_true heNeg (encloses_sub_of_true hgps hp hgpsp) hfac1)
+    (encloses_add_of_true ht hlog hfac2) hmul
 
 /-- Single-pass `realReflectedTrace` evaluator returning `(val, ok)`. -/
 def evalReflectedTraceRun (d t p s logArgW logRefRatioW : BInt) : BInt × Bool :=
@@ -405,13 +453,112 @@ theorem encloses_evalGauss32Run
       ∑ i : Fin 32, gauss32Weight i * fReal (m + h * (2 * gauss32Node i - 1)) := by
     rw [← List.sum_toFinset _ (List.nodup_finRange 32)]
     congr 1
-    ext i
-    simp
   rw [hsumEq] at hfold
   exact encloses_mul_of_true htwoH hfold hmulF
 
+/-- Single-pass combined `realFullTrace = realRegTrace + realReflectedTrace` evaluator,
+sharing `evalProfileAndSlopeRun`, `exp(-G s)`, `cosh(G s)`, `cos(s)`, `N`, `cosh(t - G s)`. -/
+def evalFullTraceRun (d t p s logArgW logRegW logRefW : BInt) : BInt × Bool :=
+  let ((gs, gps), profOk) := evalProfileAndSlopeRun s logArgW
+  let eNeg := expB gs.neg
+  let cG := coshB gs
+  let cs := cosB s
+  let N := cG.sub cs
+  let td := t.sub gs
+  let cTD := coshB td
+  -- Regular part
+  let sd := s.sub d
+  let cSD := cosB sd
+  let Dm := cTD.sub cSD
+  let ratioReg := divPos N Dm
+  let gpsSubP := gps.sub p
+  let fac1Reg := eNeg.mul gpsSubP
+  let fac2Reg := t.add logRegW
+  let valReg := fac1Reg.mul fac2Reg
+  -- Reflected part
+  let sdPlus := s.add d
+  let cSDp := cosB sdPlus
+  let Dp := cTD.sub cSDp
+  let ratioRef := divPos Dp N
+  let gpsAddP := gps.add p
+  let fac1Ref := eNeg.mul gpsAddP
+  let fac2Ref := logRefW.sub t
+  let valRef := fac1Ref.mul fac2Ref
+  let val := valReg.add valRef
+  let ok :=
+    profOk &&
+    negSafeB gs && expBCheck gs.neg &&
+    coshBCheck gs && cosBCheck s && subSafeB cG cs && invPosSafeB N &&
+    subSafeB t gs && coshBCheck td &&
+    subSafeB s d && cosBCheck sd && subSafeB cTD cSD && invPosSafeB Dm &&
+    divPosSafeB N Dm && logWitnessCheck ratioReg logRegW &&
+    subSafeB gps p && mulSafeB eNeg gpsSubP && addSafeB t logRegW && mulSafeB fac1Reg fac2Reg &&
+    addSafeB s d && cosBCheck sdPlus && subSafeB cTD cSDp && invPosSafeB Dp &&
+    divPosSafeB Dp N && logWitnessCheck ratioRef logRefW &&
+    addSafeB gps p && mulSafeB eNeg gpsAddP && subSafeB logRefW t && mulSafeB fac1Ref fac2Ref &&
+    addSafeB valReg valRef
+  (val, ok)
+
+theorem encloses_evalFullTraceRun {d t p s logArgW logRegW logRefW : BInt} {dv tv pv sv : ℝ}
+    (hd : d.Encloses dv) (ht : t.Encloses tv) (hp : p.Encloses pv) (hs : s.Encloses sv)
+    (hsv : sv ∈ Ioo (0 : ℝ) Real.pi)
+    (hok : (evalFullTraceRun d t p s logArgW logRegW logRefW).2 = true) :
+    (evalFullTraceRun d t p s logArgW logRegW logRefW).1.Encloses (realFullTrace dv tv pv sv) := by
+  unfold evalFullTraceRun at hok ⊢
+  dsimp only at hok ⊢
+  simp only [Bool.and_eq_true] at hok
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hprof, hneg⟩, hexp⟩, hcg⟩, hcs⟩, hsubN⟩, hNpos⟩,
+    htd⟩, hctd⟩, hsd⟩, hcsd⟩, hsubDm⟩, hDmPos⟩, hdivNDm⟩, hlogReg⟩, hgpsSub⟩, hfac1Reg⟩, hfac2Reg⟩, hmulReg⟩,
+    hsdp⟩, hcsdp⟩, hsubDp⟩, hDpPos⟩, hdivDpN⟩, hlogRef⟩, hgpsAdd⟩, hfac1Ref⟩, hfac2Ref⟩, hmulRef⟩, haddTot⟩ := hok
+  obtain ⟨hgs, hgps⟩ := encloses_evalProfileAndSlopeRun hs hsv hprof
+  have heNeg := encloses_expB (encloses_neg_of_true hgs hneg) hexp
+  have hN : ((coshB (evalProfileAndSlopeRun s logArgW).1.1).sub (cosB s)).Encloses
+      (kernelN sv (initialNewtonProfile sv)) :=
+    encloses_sub_of_true (encloses_coshB hgs hcg) (encloses_cosB hs hcs) hsubN
+  have hcTD : (coshB (t.sub (evalProfileAndSlopeRun s logArgW).1.1)).Encloses
+      (Real.cosh (tv - initialNewtonProfile sv)) :=
+    encloses_coshB (encloses_sub_of_true ht hgs htd) hctd
+  have hDm : ((coshB (t.sub (evalProfileAndSlopeRun s logArgW).1.1)).sub (cosB (s.sub d))).Encloses
+      (kernelDminus dv tv sv (initialNewtonProfile sv)) := by
+    unfold kernelDminus
+    exact encloses_sub_of_true hcTD (encloses_cosB (encloses_sub_of_true hs hd hsd) hcsd) hsubDm
+  have hDp : ((coshB (t.sub (evalProfileAndSlopeRun s logArgW).1.1)).sub (cosB (s.add d))).Encloses
+      (kernelDplus dv tv sv (initialNewtonProfile sv)) := by
+    unfold kernelDplus
+    exact encloses_sub_of_true hcTD (encloses_cosB (encloses_add_of_true hs hd hsdp) hcsdp) hsubDp
+  have hN_pos := pos_of_invPosSafeB hN hNpos
+  have hDm_pos := pos_of_invPosSafeB hDm hDmPos
+  have hDp_pos := pos_of_invPosSafeB hDp hDpPos
+  have hlogRegE : logRegW.Encloses
+      (Real.log (kernelN sv (initialNewtonProfile sv)) -
+       Real.log (kernelDminus dv tv sv (initialNewtonProfile sv))) := by
+    rw [← Real.log_div hN_pos.ne' hDm_pos.ne']
+    exact encloses_logWitness (encloses_divPos_of_true hN hDm hdivNDm) hlogReg
+  have hlogRefE : logRefW.Encloses
+      (Real.log (kernelDplus dv tv sv (initialNewtonProfile sv)) -
+       Real.log (kernelN sv (initialNewtonProfile sv))) := by
+    rw [← Real.log_div hDp_pos.ne' hN_pos.ne']
+    exact encloses_logWitness (encloses_divPos_of_true hDp hN hdivDpN) hlogRef
+  have hReg : ((expB (evalProfileAndSlopeRun s logArgW).1.1.neg).mul
+        ((evalProfileAndSlopeRun s logArgW).1.2.sub p)).mul (t.add logRegW) |>.Encloses
+      (realRegTrace dv tv pv sv) := by
+    rw [realRegTrace_eq_exp_log hsv hN_pos.le hDm_pos.le]
+    exact encloses_mul_of_true
+      (encloses_mul_of_true heNeg (encloses_sub_of_true hgps hp hgpsSub) hfac1Reg)
+      (encloses_add_of_true ht hlogRegE hfac2Reg) hmulReg
+  have hRef : ((expB (evalProfileAndSlopeRun s logArgW).1.1.neg).mul
+        ((evalProfileAndSlopeRun s logArgW).1.2.add p)).mul (logRefW.sub t) |>.Encloses
+      (realReflectedTrace dv tv pv sv) := by
+    unfold realReflectedTrace
+    exact encloses_mul_of_true
+      (encloses_mul_of_true heNeg (encloses_add_of_true hgps hp hgpsAdd) hfac1Ref)
+      (encloses_sub_of_true hlogRefE ht hfac2Ref) hmulRef
+  unfold realFullTrace
+  exact encloses_add_of_true hReg hRef haddTot
+
 #print axioms encloses_evalRegTraceRun
 #print axioms encloses_evalReflectedTraceRun
+#print axioms encloses_evalFullTraceRun
 #print axioms encloses_evalGauss32Run
 
 end BInt

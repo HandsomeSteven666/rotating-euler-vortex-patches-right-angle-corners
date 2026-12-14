@@ -13,10 +13,9 @@ under the EXACT SAME original-problem predicate `CertifiedMfoldRightAnglePatch m
 - Exact 90° right-angle corners at all `m` roots of unity `{ζ : ℂ | ζ ^ m = 1}`;
 - `C¹` regular frontier at every non-corner boundary point `z ^ m ≠ 1`.
 
-Zero `sorry`, zero custom `axiom`:
-- `all_m_ge_2_strict_original_problem` depends ONLY on `[propext, Classical.choice, Quot.sound]`;
-- `all_m_ge_2_strict_original_certified_package` adds ONLY `Lean.ofReduceBool` for the 1B pure-`Init`
-  finite matrix & 6,218-cell coverage certificates.
+Both master declarations depend only on the standard Lean foundations
+`[propext, Classical.choice, Quot.sound]`. The finite certificates use kernel
+reduction. Both declarations still take explicit analytic hypotheses.
 -/
 
 open Set
@@ -106,7 +105,7 @@ theorem m12_up_strict_original_problem {m : ℕ} (hm : 12 ≤ m) {G : ℝ → �
     hbr.hCont hbr.hZero hbr.hPos hbr.hDeriv0 ⟨by linarith, hOm_hi⟩ hbr.hSectorEq hbr.hTransversal,
     hOm_lo, hOm_hi⟩
 
-/-- Master `∀ m ≥ 2` strict original-problem theorem (1A, pure 3 axioms):
+/-- Conditional master theorem for `∀ m ≥ 2`. With the five inputs below,
 for EVERY integer `m ≥ 2`, produces `∃ G Ω, CertifiedMfoldRightAnglePatch m G Ω`
 (open, contractible, exact `m`-fold symmetric, rotating weak Euler vortex patch with `m` exact
 90° right-angle corners and `C¹` frontier away from the `m` corners). -/
@@ -140,7 +139,7 @@ theorem all_m_ge_2_strict_original_problem
     obtain ⟨G, A, hA0, hAle, hbr⟩ := h12 m hm12
     exact ⟨G, 1 / 2 - A / (m : ℝ), (m12_up_strict_original_problem hm12 hA0 hAle hbr).1⟩
 
-/-- Complete 1A + 1B strict original-problem certified package for `∀ m ≥ 2`:
+/-- Conditional assembly with the finite certificates for `∀ m ≥ 2`:
 combines `all_m_ge_2_strict_original_problem` with ALL finite machine-verified certificates
 (`m = 2, 3, 4` 128×128 Woodbury/signed-density certs + `m = 5, 6, 7, 8` 6,218-cell coverage +
 `m = 9, 10, 11` unconditional barriers + `m ≥ 12` unconditional small-height closure). -/

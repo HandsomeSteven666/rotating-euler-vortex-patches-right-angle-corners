@@ -1,4 +1,5 @@
-import VortexM2.FiniteInversePureData
+import VortexM2.PackedM2
+import VortexM2.FiniteCertSums
 
 namespace VortexM2
 
@@ -62,18 +63,81 @@ theorem allRowNormsLeAux_sound {bound : Int} :
     · exact allRowNormsLeAux_sound h.2 i hlt
     · exact h.1
 
-/-- Complete 128×128 row defect verification for `m = 2`:
-for ALL `i < 128`, `fastRowDefect i < 3772 * 10¹⁸` (i.e. `‖I - R Q‖_∞ < 3.772 × 10⁻³ < 1`).
-Uses `native_decide` strictly for pure `Int` arithmetic (no Mathlib, < 300 MB RAM). -/
+open FiniteCert
+
+private theorem zipDot_eq (a b : List Int) (v : Int) :
+    zipDot a b v = v + (a.zipWith (· * ·) b).sum := by
+  induction a generalizing b v with
+  | nil => simp [zipDot]
+  | cons x xs ih =>
+    cases b with
+    | nil => simp [zipDot]
+    | cons y ys => rw [zipDot, ih, List.zipWith_cons_cons, List.sum_cons, add_assoc]
+
+private theorem zipDebt_eq (a b : List Int) (v : Int) :
+    zipDebt a b v = v + (a.zipWith (fun x y => absZ x * y) b).sum := by
+  induction a generalizing b v with
+  | nil => simp [zipDebt]
+  | cons x xs ih =>
+    cases b with
+    | nil => simp [zipDebt]
+    | cons y ys =>
+      rw [zipDebt, ih, List.zipWith_cons_cons, List.sum_cons, add_assoc]
+      rfl
+
+private theorem listNorm_eq (a : List Int) (v : Int) :
+    listNorm a v = v + rowNorm a := by
+  unfold rowNorm
+  induction a generalizing v with
+  | nil => simp [listNorm]
+  | cons x xs ih =>
+    rw [listNorm, ih, List.map_cons, List.sum_cons, add_assoc]
+    rfl
+
+private theorem listMid_eq (d : Data) (i k n : Nat) (v : Int) :
+    listMidDefect i (row d i) ((List.range' k n).map (fun j => d.cols.getD j #[])) k v =
+      v + ((List.range' k n).map (fun j => absZ (diag i j - exactDot d i j))).sum := by
+  induction n generalizing k v with
+  | zero => simp [listMidDefect]
+  | succ n ih =>
+    rw [List.range'_succ, List.map_cons, List.map_cons, listMidDefect, ih, zipDot_eq,
+      zero_add, List.sum_cons, add_assoc]
+    rfl
+
+theorem fastRowDefect_eq (i : Nat) :
+    fastRowDefect i = defect24 M2.d i (exactDot M2.d i) := by
+  have hc : densityQCol.size = 128 := M2.checked.dim.2.1
+  have ht := listMid_eq M2.d i 0 128 0
+  rw [← List.range_eq_range', zero_add] at ht
+  change listMidDefect i (row M2.d i) densityQCol.toList 0 0 +
+    zipDebt (row M2.d i) densityQRowRadii.toList 0 = _
+  rw [asRange _ #[] hc, zipDebt_eq, zero_add]
+  exact congrArg (· + debt (row M2.d i) M2.d.radii) ht
+
+theorem fastRowNorm_eq (i : Nat) :
+    fastRowNorm i = rowNorm (row M2.d i) := by
+  rw [fastRowNorm, listNorm_eq, zero_add]
+  rfl
+
 theorem m2_all128_rowDefects_bool :
     allRowDefectsLtAux 3772000000000000000000 128 = true := by
-  native_decide
+  suffices ∀ n ≤ 128, allRowDefectsLtAux 3772000000000000000000 n = true from this 128 le_rfl
+  intro n hn
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [allRowDefectsLtAux, Bool.and_eq_true, decide_eq_true_eq, fastRowDefect_eq]
+    exact ⟨(M2.checked.bounds (show n < 128 from hn)).defect, ih (Nat.le_of_succ_le hn)⟩
 
-/-- Complete 128×128 row norm verification for `m = 2`:
-for ALL `i < 128`, `fastRowNorm i ≤ 20998511 * 10⁶` (i.e. `‖R‖_∞ ≤ 20.998511`). -/
 theorem m2_all128_rowNorms_bool :
     allRowNormsLeAux 20998511000000 128 = true := by
-  native_decide
+  suffices ∀ n ≤ 128, allRowNormsLeAux 20998511000000 n = true from this 128 le_rfl
+  intro n hn
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [allRowNormsLeAux, Bool.and_eq_true, decide_eq_true_eq, fastRowNorm_eq]
+    exact ⟨(M2.checked.bounds (show n < 128 from hn)).norm, ih (Nat.le_of_succ_le hn)⟩
 
 theorem m2_all128_rowDefects_lt (i : Fin 128) :
     fastRowDefect i.1 < 3772000000000000000000 :=
