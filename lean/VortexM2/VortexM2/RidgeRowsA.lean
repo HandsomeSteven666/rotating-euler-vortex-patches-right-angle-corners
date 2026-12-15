@@ -1,0 +1,8 @@
+import VortexM2.RidgeEngine
+namespace VortexM2.Ridge
+
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 12000000 in
+theorem rowsA : Block 2 18 22 := by decide +kernel
+
+end VortexM2.Ridge
