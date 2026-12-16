@@ -1,0 +1,108 @@
+Safe project axioms 0. Unsafe AxiomInfo entries 92
+Unsafe Nat.cast._at.VortexM2.preconditionerCap._spec_1
+Unsafe ContinuousMap.const._at.VortexM2.zeroWeighted._spec_1
+Unsafe Finset.sum._at.VortexM2.centerPolynomial._spec_1
+Unsafe Multiset.sum._at.VortexM2.centerPolynomial._spec_2
+Unsafe List.sum._at.VortexM2.coeffMajorant._spec_2
+Unsafe List.foldr._at.VortexM2.coeffMajorant._spec_3
+Unsafe List.mapTR.loop._at.VortexM2.coeffMajorant._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.QPoly.scale._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.QPoly.bernCoeff._spec_1
+Unsafe VortexM2.weightedBanachEquiv._elambda_1
+Unsafe Submodule.comap._at.VortexM2.weightedSubspace._spec_3
+Unsafe ContinuousMap.evalCLM._at.VortexM2.weightedSubspace._spec_1
+Unsafe LinearMap.ker._at.VortexM2.weightedSubspace._spec_2
+Unsafe VortexM2.weightedBanachEquiv._elambda_2
+Unsafe Finset.sum._at.VortexM2.gauss32RatEval._spec_1
+Unsafe Multiset.sum._at.VortexM2.gauss32RatEval._spec_2
+Unsafe SDiff.sdiff.«_@».Mathlib.Data.Set.Operations._hyg.10._at.VortexM2.unitAnnulus._spec_1
+Unsafe Multiset.erase._at.VortexM2.gauss32ApproxDen._spec_2
+Unsafe List.eraseTR.go._at.VortexM2.gauss32ApproxDen._spec_3
+Unsafe Multiset.prod._at.VortexM2.gauss32ApproxDen._spec_6
+Unsafe Array.foldrMUnsafe.fold._at.VortexM2.gauss32ApproxDen._spec_4
+Unsafe Finset.erase._at.VortexM2.gauss32ApproxDen._spec_1
+Unsafe Finset.prod._at.VortexM2.gauss32ApproxDen._spec_5
+Unsafe Multiset.sum._at.VortexM2.logTaylorRat._spec_2
+Unsafe Finset.sum._at.VortexM2.logTaylorRat._spec_1
+Unsafe Int.ceil._at.VortexM2.RatInterval.snap._spec_2
+Unsafe Int.floor._at.VortexM2.RatInterval.snap._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.gaussOtherNodesRat._spec_2
+Unsafe List.filterTR.loop._at.VortexM2.gaussOtherNodesRat._spec_1
+Unsafe Lean.Elab.throwUnsupportedSyntax._at.VortexM2.Packed.«_aux_VortexM2_RowLiteral___elabRules_VortexM2_Packed_termRow128%__1»._spec_2
+Unsafe List.forIn'.loop._at.VortexM2.Packed.«_aux_VortexM2_RowLiteral___elabRules_VortexM2_Packed_termRow128%__1»._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.FiniteCert.rowNorm._spec_1
+Unsafe List.sum._at.VortexM2.FiniteCert.exactDot._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.FiniteCert.midDefect._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.FiniteCert.project._spec_1
+Unsafe List.mapTR.loop._at._private.VortexM2.PackedRowSound.0.VortexM2.Packed.strip._spec_1
+Unsafe List.mapTR.loop._at._private.VortexM2.PackedRowSound.0.VortexM2.Packed.ones._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.checkAll128SignedDensityZT._spec_1
+Unsafe List.foldl._at.VortexM2.signedDensityMoment30._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Contact.complete._spec_1
+Unsafe List.sum._at.VortexM2.Contact.complete._spec_2
+Unsafe Multiset.sum._at.VortexM2.BInt.gauss32NumInt._spec_2
+Unsafe List.mapTR.loop._at.VortexM2.BInt.gauss32DenInt._spec_1
+Unsafe Array.foldrMUnsafe.fold._at.VortexM2.BInt.gauss32DenInt._spec_4
+Unsafe List.mapTR.loop._at.VortexM2.BInt.gaussOtherNats._spec_2
+Unsafe List.filterTR.loop._at.VortexM2.BInt.gaussOtherNats._spec_1
+Unsafe List.foldl._at.VortexM2.BInt.sumFin._spec_1
+Unsafe List.foldrTR._at.VortexM2.BInt.gauss32DenInt._spec_3
+Unsafe List.prod._at.VortexM2.BInt.gauss32DenInt._spec_2
+Unsafe List.foldl._at.VortexM2.BInt.sumFinCheck._spec_1
+Unsafe Finset.sum._at.VortexM2.BInt.gauss32NumInt._spec_1
+Unsafe List.foldl._at.VortexM2.BInt.evalGauss32Run._spec_1
+Unsafe List.foldl._at.VortexM2.BInt.fullCellBlock._spec_1
+Unsafe List.sum._at.VortexM2.TracePanel.fits._spec_1
+Unsafe Finset.sum._at.VortexM2.FiniteCert.mv._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.FiniteCert.principalOK._spec_1
+Unsafe List.flatMapTR.go._at.VortexM2.Low.decode._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Low.decode._spec_2
+Unsafe Finset.sum._at.VortexM2.GridProof.cube._spec_1
+Unsafe Multiset.sum._at.VortexM2.GridProof.cube._spec_2
+Unsafe definition.«_@».Mathlib.Topology.Defs.Filter._hyg.19._at.VortexM2.Band.test._spec_1
+Unsafe iInf._at.VortexM2.Band.test._spec_2
+Unsafe iInf._at.VortexM2.Band.test._spec_3
+Unsafe List.mapTR.loop._at.VortexM2.Wall.mul._spec_1
+Unsafe Nat.floor._at.VortexM2.Panels.seed._spec_1
+Unsafe List.sum._at.VortexM2.Flow.totalBill._spec_2
+Unsafe List.mapTR.loop._at.VortexM2.Flow.count._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Flow.totalBill._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Edge.countPending._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Arc.tailTest._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.ContactArc.countPending._spec_1
+Unsafe Multiset.sum._at.VortexM2.Angle.poly._spec_2
+Unsafe Finset.sum._at.VortexM2.Angle.poly._spec_1
+Unsafe Rat.cast._at.VortexM2.Angle.horner._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Sharp.count._spec_1
+Unsafe abs._at.VortexM2.Five.instDecidableStepOK._spec_1
+Unsafe Finset.sum._at.VortexM2.Rank.Factors.kernel._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Gram.coefs._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.Density.decode._spec_1
+Unsafe Int.cast._at.VortexM2.Disk.value._spec_1
+Unsafe Finset.sum._at.VortexM2.Fine.moment._spec_1
+Unsafe Multiset.sum._at.VortexM2.Fine.value._spec_2
+Unsafe Finset.sum._at.VortexM2.Fine.value._spec_1
+Unsafe Finset.sum._at.VortexM2.LogFit.area._spec_1
+Unsafe Finset.sum._at.VortexM2.Polar.panel._spec_1
+Unsafe List.sum._at.VortexM2.Leaf.Straight.tile._spec_2
+Unsafe List.mapTR.loop._at.VortexM2.Leaf.Straight.tile._spec_1
+Unsafe List.mapTR.loop._at.VortexM2.GlobalQ.digits._spec_1
+Unsafe Finset.sum._at.VortexM2.MomentSum.block._spec_1
+Unsafe Finset.sum._at.VortexM2.Boxes.chunk._spec_1
+Unsafe Finset.sum._at.VortexM2.Boxes.costs._spec_1
+Unsafe VortexM2.BoundaryLog.reflected._elambda_1
+Project modules 2521, theorem declarations 89833
+Transitive axioms [propext, Quot.sound, Classical.choice]
+Other safe declarations 12873
+All safe dependencies [propext, Quot.sound, Classical.choice]
+'VortexM2.strict_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.plane_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.total_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.scaled_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.node_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.models_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Tangent.models_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.strict_all_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]

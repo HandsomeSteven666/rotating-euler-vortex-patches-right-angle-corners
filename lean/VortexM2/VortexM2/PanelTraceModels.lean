@@ -1,0 +1,74 @@
+import VortexM2.PanelTraceFit
+
+open Set MeasureTheory Filter
+namespace VortexM2.PanelTrace
+noncomputable section
+open Sector
+open Primitive (rad)
+open scoped ComplexConjugate
+
+variable {d t s r y b x w a h u v L : ℝ} {m k n j : ℕ} {F P : ℝ → ℝ} {A : Wall.Poly}
+variable {Z X Y U V c z : ℂ} {M : ℝ}
+
+open BoundaryLog
+open RootGrid
+variable {B η δ ε : ℝ} {α : ℤ} {p : List ℤ}
+
+def Models (m : ℕ) (F : ℝ → ℝ) (α : ℤ) (ε δ : ℝ) : Prop :=
+  ∀ i < layout.count, Fit (samples (tier i))
+    (probe m F α ∘ locate (layout.edge i) (layout.width i)) ε δ
+
+variable (ht : Atlas.test A = true) (hb : bends A = true)
+  (hg : Bridge.Frame (Hol.source A) F M)
+
+include ht hb hg
+
+theorem models_bound (hm : m ∈ Icc 2 3) (ha : |areaMean m F-target m α| ≤ slack)
+    (hd : 0 ≤ δ) (hc : Models m F α B δ) (hl : L ∈ Icc (1:ℝ) 128) :
+    |normalized m F α L| ≤ B+32*(noise+δ)+1/2^55 := by
+  obtain ⟨i,hi,x,hx,rfl⟩ := PanelTrace.cover layout hl
+  obtain ⟨hk,hu,hw⟩ := layout_feasible hi
+  have hq := wide_ellipse ht hb hg hm ha (layout.step i) (layout.left i) hu hw
+  have hn : samples (tier i) ∈ Ioc 0 512 := by unfold samples; constructor <;> omega
+  refine fit_bound (x:=x) (F:=normalized m F α ∘ locate (layout.edge i) (layout.width i)) hq hn hd (hc i hi) (fun j _ => ?_) (by rw [tier_error]) hx
+  exact probe_error ht hg hm α (locate_mem layout hi (node_mem _ _))
+
+theorem models_certify (hm : m ∈ Icc 2 3) (ha : |areaMean m F-target m α| ≤ slack)
+    (hd : 0 ≤ δ) (hc : Models m F α B δ)
+    (hs1 : slack ≤ (ε-(B+32*(noise+δ)+1/2^55))*12) : Primitive.Bands m F ε := by
+  intro i x hx
+  have hl := panel_range i hx
+  have hs := correct_cap hm.1 hg (Limit.angle_phase hl.1) ha
+  have hh := models_bound ht hb hg hm ha hd hc hl
+  have hu := zero_lt_one.trans_le hl.1
+  rw [normalized,abs_div,abs_of_pos (by positivity : 0 < 4*Real.pi*((2:ℝ)^i.val*x)),
+    div_le_iff₀ (by positivity)] at hh
+  have hp : 0 ≤ ε-(B+32*(noise+δ)+1/2^55) := by unfold slack at hs1;linarith only [hs1]
+  have he : 12 ≤ 4*Real.pi*((2:ℝ)^i.val*x) :=
+    le_trans (by linarith only [Real.pi_gt_three] : 12 ≤ 4*Real.pi)
+      (le_mul_of_one_le_right (by positivity) hl.1)
+  have hv := hs1.trans (mul_le_mul_of_nonneg_left he hp)
+  generalize B+32*(noise+δ)+1/2^55 = H at hv hh
+  dsimp only
+  exact le_trans (sub_le_iff_le_add.mp ((abs_sub_abs_le_abs_sub _ _).trans hs))
+    (by linarith only [hv,hh])
+
+
+omit ht hb hg
+
+theorem models_two (h : Boxes.Second)
+    (hc : Models 2 initialNewtonProfile Boxes.u2 (212/10^15) (2/10^17)) :
+    Primitive.Bands 2 initialNewtonProfile residualCap := by
+  have he : Hol.source Density.a2 = Bridge.P2 := by rw [Hol.source,Density.original2]
+  exact models_certify (M:=5*Real.pi) Atlas.test2 bends_two (by rw [he];exact Bridge.frame2)
+    ⟨le_rfl,by decide⟩ (mean2 h) (by norm_num) hc (by norm_num [slack,noise,residualCap])
+
+theorem models_three (h : Boxes.Third)
+    (hc : Models 3 Solo.F Boxes.u3 (238/10^12) (2/10^14)) :
+    Primitive.Bands 3 Solo.F (24/100000000000) := by
+  have he : Hol.source Density.a3 = Bridge.P3 := by rw [Hol.source,Density.original3]
+  exact models_certify (M:=2*Real.pi) Atlas.test3 bends_three (by rw [he];exact Bridge.frame3)
+    ⟨by decide,le_rfl⟩ (mean3 h) (by norm_num) hc (by norm_num [slack,noise])
+
+end
+end VortexM2.PanelTrace

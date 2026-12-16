@@ -29,12 +29,20 @@ The [full reproducibility bundle](https://github.com/HandsomeSteven666/rotating-
 
 ## Lean formalization log
 
+**2026-12-16 · Stage 87.** The [audited Lean entry](lean/VortexM2/VortexM2/Stage87.lean) proves `strict_ge_four` for every integer order at least four, including the strict angular velocity bound for orders at least five. Both certificate sets are complete, covering 352 parameter points and 1,960 fixed integration panels. The all-orders theorem `strict_all_of_tangent` still requires a residual estimate and an operator row estimate for each of orders two and three.
+
+The [incremental audit](lean/VortexM2/evidence/tangent87/audit.txt) covers 2,521 project modules and 89,833 theorem declarations. The only transitive axioms of safe declarations are `propext`, `Classical.choice`, and `Quot.sound`. The [audit source](lean/VortexM2/evidence/Full87Audit.lean) is included. The [Stage 88 experiments](lean/VortexM2/experimental) remain outside the audited entry.
+
 **2026-12-11 · Source snapshot · Work in progress.** The [Lean project](lean/VortexM2) contains the source and pinned build configuration, not build caches or compiled outputs. This upload is **not** a completed Lean build or an unconditional machine-checked proof of the manuscript. The [all-orders interface](lean/VortexM2/VortexM2/AllMGe2StrictAlignment.lean) packages the conclusion under explicit certificate and profile hypotheses. The current priority is to discharge the tight residual bound `hRes_tight` for `m = 2`: certify the required quadrature panels and assemble their error bounds into a uniform residual bound.
 
 - **Analytic reduction.** Reduce the rotating-patch problem to a one-dimensional boundary equation on a fundamental sector. The [weak Euler bridge](lean/VortexM2/VortexM2/MfoldWeakEuler.lean) turns suitable profile and boundary hypotheses into the two-dimensional weak Euler formulation.
 - **Verified numerics.** [Biased fixed-point intervals](lean/VortexM2/VortexM2/FastBiasedInterval.lean) encode endpoints as natural numbers at scale `2^80`, with outward rounding, avoiding repeated rational reduction. [Soundness lemmas](lean/VortexM2/VortexM2/FastBiasedSound.lean) connect the computed enclosures to real arithmetic. The numerical code uses range reduction, Horner evaluation, Chebyshev recurrences and [32-point Gauss–Legendre quadrature](lean/VortexM2/VortexM2/FastBiasedGauss32.lean). Selected finite checks, such as the [32-evaluation smoke test](lean/VortexM2/VortexM2/FastBiasedElem.lean), use `decide +kernel`. These checks do not certify the full domain.
 
 ### Lean 形式化记录
+
+**2026-12-16 · 第 87 阶段。** [已审计入口](lean/VortexM2/VortexM2/Stage87.lean) 已证明四阶及以上的存在性和五阶及以上的严格角速度下界。352 个平面参数点和 1960 个固定积分面板均已核验。全阶定理 `strict_all_of_tangent` 仍需要二阶、三阶各自的中段残差估计和算子行估计。
+
+[增量审计](lean/VortexM2/evidence/tangent87/audit.txt) 覆盖 2521 个模块、89833 条定理，安全声明的传递依赖仅含 `propext`、`Classical.choice` 和 `Quot.sound`。本次保留了[审计源码](lean/VortexM2/evidence/Full87Audit.lean)。[第 88 阶段实验](lean/VortexM2/experimental) 单独存放，未接入已审计入口。
 
 **2026-12-11 · 源码快照 · 尚未完成。** [Lean 工程](lean/VortexM2)仅包含源码与固定版本的构建配置，不含缓存或编译产物。本次上传**不代表整库已构建通过，也不代表手稿已有无条件的 Lean 证明**。[覆盖各对称阶的入口](lean/VortexM2/VortexM2/AllMGe2StrictAlignment.lean)仍显式依赖证书和轮廓存在性前提。当前优先补齐二重对称情形的紧残差界 `hRes_tight`：逐段认证求积，再汇总误差得到一致残差上界。
 
