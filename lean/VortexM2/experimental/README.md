@@ -1,5 +1,3 @@
-# Stage 88 experiments
+# Earlier experiments
 
-The Canopy modules explore sharing 112 short-range quadrature samples per order over the interval 78 ≤ L ≤ 128. They are outside the Stage 87 import graph and axiom audit. The current work has an outstanding parser error in `CanopyBudget.lean` at the identifier `prefix`. The numerical values of the proposed sample tables have yet to be certified in Lean.
-
-The nine GlobalQ files previously kept here now appear unchanged in the audited source directory.
+[Stage 88](../VortexM2/Stage88.lean) integrated the 17 Canopy modules into the Lean library. The [Stage 155 audit](../evidence/daphne155/audit.txt) covers these files. The [Stage 87 snapshot](https://github.com/HandsomeSteven666/rotating-euler-vortex-patches-right-angle-corners/tree/2be83251f1e9f3c386cb01d6d658785676bf7c30/lean/VortexM2/experimental) preserves their earlier versions.

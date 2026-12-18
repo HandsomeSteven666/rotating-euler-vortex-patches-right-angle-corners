@@ -1,0 +1,66 @@
+VortexM2.strict_ge_four (m : ℕ) (hm : 4 ≤ m) : ∃ G Ω, CertifiedMfoldRightAnglePatch m G Ω ∧ 1 / 4 < Ω
+VortexM2.Syringa.paired (n : ℕ) (e r x : ℝ) (U : ℂ) (b : ℕ → ℂ) (Z W : ℂ)
+  (hz : 2 * Z = Syringa.evaluate n e r x ((starRingEnd ℂ) U) b) (hw : 2 * W = Syringa.evaluate n e r x U b) :
+  (Z + W).re = (Syringa.evaluate n e r x U fun k => ↑(b k).re).re
+VortexM2.Syringa.correction (m : ℕ) (F : ℝ → ℝ) (d x : ℝ) (i : ℕ) :
+  Laburnum.primitive m F d i x =
+    (Syringa.evaluate 15 (d / ↑m) (d / ↑m) x (Maple.vector m F d) fun n =>
+        ↑(Laburnum.atX (Laburnum.tableAt m i n).r (Frond.position i (Sorbus.time d x)))).re
+VortexM2.Syringa.leading (m : ℕ) (F : ℝ → ℝ) (d x : ℝ) (i : ℕ) :
+  Genista.primitive m F d i x =
+    (Syringa.evaluate 30 (d / ↑m) (2 / x) x (Maple.vector m F d) fun n =>
+        ↑(Genista.rawP m i (Frond.position i (Sorbus.time d x)) n).re).re
+VortexM2.Syringa.bound {r x e : ℝ} {n j : ℕ} {U V : ℂ} {e' r' x' : ℝ} {b₀ w : ℕ → ℂ}
+  (hm : Syringa.Match e r x e' r' x' U V) (hj : w (j + n) = 0)
+  (hw : ∀ (i : ℕ), j ≤ i → i < j + n → Syringa.Valid e' r' V b₀ w i) :
+  ‖Syringa.fold (↑r * U) (Syringa.line e r b₀) j n - w j‖ ≤ 1 / 2 ^ 60
+VortexM2.Syringa.value_bound {a r x e : ℝ} {n : ℕ} {U V : ℂ} {e' r' x' : ℝ} {b₀ w : ℕ → ℂ}
+  (hm : Syringa.Match e r x e' r' x' U V) (hj : w (n + 1) = 0) (hw : ∀ i < n + 1, Syringa.Valid e' r' V b₀ w i)
+  (hl : |(↑x' * V ^ 2 * w 0).re - a| ≤ 1 / 2 ^ 60) : |(Syringa.evaluate n e r x U b₀).re - a| ≤ 1 / 10 ^ 15
+VortexM2.Buxus.along {y : ℝ} {j : ℕ} (hj : j < 8) (hy : y ∈ Set.Icc (-1) 1) (hf : Buxus.Fits j y) :
+  Buxus.Aligned (Buxus.chart j).a (Buxus.chart j).b y (Buxus.atZ j y)
+VortexM2.Buxus.along_local {y : ℝ} {j : ℕ} (hj : j < 8) (hy : y ∈ Set.Icc (-1) 1) (hf : Buxus.Fits j y) :
+  Buxus.Aligned (Buxus.chart j).c (Buxus.chart j).d (Buxus.localY j y) (Buxus.atZ j y)
+VortexM2.Buxus.pair {M y : ℝ} {m j : ℕ} {F : ℝ → ℝ} (hp : Aspen.Profile m F M) (hj : j < 8) (hy : y ∈ Set.Icc (-1) 1)
+  (hf : Buxus.Fits j y) : Willow.Close (Maple.vector m F (Myrica.site y)) (Buxus.v m j (Buxus.atZ j y)) 2 (1 / 2 ^ 74)
+VortexM2.Buxus.angle {M y : ℝ} {m j : ℕ} {F : ℝ → ℝ} (hp : Aspen.Profile m F M) (hj : j < 8) (hy : y ∈ Set.Icc (-1) 1)
+  (hf : Buxus.Fits j y) : Willow.Close (↑(Myrica.site y / ↑m)) (↑(Buxus.eAt m j (Buxus.atZ j y))) (3 / 10) (1 / 2 ^ 74)
+VortexM2.Buxus.matched {M y : ℝ} {m j : ℕ} {F : ℝ → ℝ} (hp : Aspen.Profile m F M) (hj : j < 8) (hy : y ∈ Set.Icc (-1) 1)
+  (hf : Buxus.Fits j y) (p : Bool) :
+  Syringa.Match (Myrica.site y / ↑m) (Buxus.actual (Myrica.site y) m j p) (Buxus.cut j) (Buxus.eAt m j (Buxus.atZ j y))
+    (Buxus.speedAt m j p (Buxus.atZ j y)) (Buxus.point j) (Maple.vector m F (Myrica.site y))
+    (Buxus.v m j (Buxus.atZ j y))
+VortexM2.Daphne.line_eq (n : ℕ) (e r : ℝ) (b₀ : ℕ → ℂ) :
+  ↑(Daphne.left n) * (↑e * b₀ n) + ↑(Daphne.right n) * (↑r * b₀ (n + 1)) = ↑(Daphne.den n) * Syringa.line e r b₀ n
+VortexM2.Daphne.sound {y : ℝ} {m n j : ℕ} {p : Bool} {w : List Cassis.Vector} (hy : y ∈ Set.Icc (-1) 1)
+  (hc : Daphne.check m j p w n = true) :
+  Syringa.Valid (Buxus.eAt m j y) (Buxus.speedAt m j p y) (Buxus.v m j y) (Daphne.moment m j p y) (Daphne.view w y) n
+VortexM2.Daphne.apply_valid {M y : ℝ} {m j : ℕ} {F : ℝ → ℝ} {u₀ : ℕ} {p : Bool} {w : List Cassis.Vector}
+  (hp : Aspen.Profile m F M) (hj : j < 8) (hy : y ∈ Set.Icc (-1) 1) (hf : Buxus.Fits j y)
+  (hc : Daphne.valid m j p w u₀ = true) : |Daphne.realValue m F j p y - Laburnum.atX u₀ (Buxus.atZ j y)| ≤ 1 / 10 ^ 15
+VortexM2.Daphne.accurate {M y : ℝ} {m k j : ℕ} {F : ℝ → ℝ} (hp : Aspen.Profile m F M) (hy : y ∈ Set.Icc (-1) 1)
+  (hj : j < 6) (hk : k ∈ Set.Icc 4 5) (ha : Laburnum.range j (Myrica.site y) 96)
+  (hb : Laburnum.range k (Myrica.site y) (Real.exp 2)) :
+  |Genista.correction m F (Myrica.site y) j k - Daphne.adj m j k y| ≤ 3 / 10 ^ 15
+VortexM2.strict_all_of_azalea (hr : Azalea.Early 2 initialNewtonProfile) (hb : Offset.Rows2)
+  (ht : Azalea.Early 3 Solo.F) (hz : Offset.Rows3) (m : ℕ) (hm : 2 ≤ m) :
+  ∃ G Ω, CertifiedMfoldRightAnglePatch m G Ω ∧ (5 ≤ m → 1 / 4 < Ω)
+VortexM2.strict_all_of_lime (hr : Lime.Core 2 initialNewtonProfile) (hb : Offset.Rows2) (ht : Lime.Core 3 Solo.F)
+  (hz : Offset.Rows3) (m : ℕ) (hm : 2 ≤ m) : ∃ G Ω, CertifiedMfoldRightAnglePatch m G Ω ∧ (5 ≤ m → 1 / 4 < Ω)
+'VortexM2.strict_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Syringa.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Syringa.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Syringa.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Syringa.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Syringa.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Buxus.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Buxus.along_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Buxus.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Buxus.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Buxus.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Daphne.line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Daphne.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Daphne.apply_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.Daphne.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.strict_all_of_azalea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VortexM2.strict_all_of_lime' depends on axioms: [propext, Classical.choice, Quot.sound]
